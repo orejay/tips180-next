@@ -112,7 +112,7 @@ function CtaLink({ booking, logo }: { booking: Booking; logo: string | null }) {
           // eslint-disable-next-line @next/next/no-img-element -- tiny favicon, no benefit from next/image optimization
           <img
             src={logo}
-            alt=""
+            alt={`${booking.bookie} logo`}
             className="h-6 w-6 object-contain"
             onError={(e) => {
               e.currentTarget.style.display = "none";

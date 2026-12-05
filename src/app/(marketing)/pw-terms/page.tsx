@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Predict & Win Terms & Conditions | Tips180",
+  title: "Predict & Win Terms & Conditions",
   description:
     "Terms and conditions for the Tips180 Predict & Win game — eligibility, entry rules, scoring and prizes.",
   alternates: { canonical: "/pw-terms" },

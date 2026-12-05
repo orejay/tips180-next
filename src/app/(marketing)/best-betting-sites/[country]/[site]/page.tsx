@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/config/site";
@@ -8,7 +8,12 @@ import { breadcrumbSchema, faqSchema, bettingSiteListSchema } from "@/lib/schema
 import { BettingSiteReview } from "@/components/marketing/betting-site-review";
 import { ResponsibleGamblingNotice } from "@/components/marketing/responsible-gambling-notice";
 import { BETTING_COUNTRIES, findBettingCountryConfig } from "@/config/betting-countries";
-import { getBettingSitesForCountry, findBettingSite } from "@/lib/betting-sites";
+import {
+  getBettingSitesForCountry,
+  findBettingSite,
+  hasRealBonus,
+  reviewMetaDescription,
+} from "@/lib/betting-sites";
 
 type Params = { country: string; site: string };
 
@@ -38,10 +43,8 @@ export async function generateMetadata({
 
   return {
     title: `${site.name} Review — Best Betting Sites in ${country.name}`,
-    description:
-      site.bonus_summary ??
-      `${site.name} review: welcome bonus, payment methods, withdrawal times and registration steps for bettors in ${country.name}, reviewed by Tips180.`,
-    alternates: { canonical: `/best-betting-sites/${countrySlug}/${siteSlug}` },
+    description: reviewMetaDescription(site, country.name),
+    alternates: { canonical: `/best-betting-sites/${countrySlug}/${site.slug}` },
   };
 }
 
@@ -56,9 +59,10 @@ export default async function BettingSiteReviewPage({
 
   const site = await findBettingSite(countrySlug, siteSlug);
   if (!site) notFound();
+  if (site.slug !== siteSlug) permanentRedirect(`/best-betting-sites/${countrySlug}/${site.slug}`);
 
   const countryUrl = `${siteConfig.url}/best-betting-sites/${countrySlug}`;
-  const url = `${countryUrl}/${siteSlug}`;
+  const url = `${countryUrl}/${site.slug}`;
 
   return (
     <div className="bg-background">
@@ -76,7 +80,7 @@ export default async function BettingSiteReviewPage({
             name: site.name,
             url,
             rating: site.rating,
-            description: site.bonus_summary ?? undefined,
+            description: hasRealBonus(site.bonus_summary) ? site.bonus_summary : undefined,
           },
         ])}
       />

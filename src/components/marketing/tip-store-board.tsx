@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { CalendarDays, ChevronRight, FileText, Percent } from "lucide-react";
 import type { StoreTipRow } from "@/lib/tip-store";
 import { cn } from "@/lib/utils";
+import { fromIso, shiftIso } from "@/lib/dates";
 import { LeagueBadge } from "@/components/marketing/league-badge";
 import { LeagueNameRow } from "@/components/marketing/league-name-row";
 
@@ -15,40 +16,24 @@ const MONTH_LABELS = [
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
 
-/** Local YYYY-MM-DD (avoids the UTC shift of toISOString). */
-function toDateString(d: Date): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
-
-function addDays(base: Date, n: number): Date {
-  const d = new Date(base);
-  d.setDate(base.getDate() + n);
-  return d;
-}
-
-/**
- * Per-page tip-store board with the legacy 5-day date filter (−2…+2, today
- * selected) and modern table. Client leaf so the day selection is interactive;
- * the initial (today's) rows are server-rendered for SEO. Weekend Tips skip the
- * filter and show every row, mirroring the legacy StoreTable behaviour.
- */
 export function TipStoreBoard({
   rows,
+  today,
+  initialDate,
   dateFilter = true,
 }: {
   rows: StoreTipRow[];
+  today: string;
+  initialDate?: string;
   dateFilter?: boolean;
 }) {
-  const today = useMemo(() => new Date(), []);
-  const [selected, setSelected] = useState(() => toDateString(today));
+  const [selected, setSelected] = useState(initialDate ?? today);
 
-  const days = useMemo(
-    () => [-2, -1, 0, 1, 2].map((n) => addDays(today, n)),
-    [today],
-  );
+  const days = useMemo(() => {
+    const list = [-2, -1, 0, 1, 2].map((n) => shiftIso(today, n));
+    if (initialDate && !list.includes(initialDate)) list.push(initialDate);
+    return list.sort();
+  }, [today, initialDate]);
 
   const visible = dateFilter ? rows.filter((r) => r.date === selected) : rows;
 
@@ -59,9 +44,9 @@ export function TipStoreBoard({
     <div>
       {dateFilter && (
         <div className="mb-5 flex flex-wrap justify-center gap-2">
-          {days.map((d) => {
-            const value = toDateString(d);
-            const isToday = value === toDateString(today);
+          {days.map((value) => {
+            const d = fromIso(value);
+            const isToday = value === today;
             const active = value === selected;
             return (
               <button
@@ -76,10 +61,10 @@ export function TipStoreBoard({
                 )}
               >
                 <span className="text-[11px] font-bold uppercase tracking-wide">
-                  {isToday ? "Today" : DAY_LABELS[d.getDay()]}
+                  {isToday ? "Today" : DAY_LABELS[d.getUTCDay()]}
                 </span>
                 <span className={cn("text-xs", active ? "text-white/85" : "text-subtle")}>
-                  {d.getDate()} {MONTH_LABELS[d.getMonth()]}
+                  {d.getUTCDate()} {MONTH_LABELS[d.getUTCMonth()]}
                 </span>
               </button>
             );

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ContentShell, Subheading } from "@/components/layout/content-shell";
 
 export const metadata: Metadata = {
-  title: "About Us — Accurate Football Predictions | Tips180",
+  title: "About Us — Accurate Football Predictions",
   description:
     "Learn about Tips180: how we analyse football matches, the plans we offer and why we focus on top leagues to help punters win more than they lose.",
   alternates: { canonical: "/about-us" },

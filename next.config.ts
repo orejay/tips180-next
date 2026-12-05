@@ -27,6 +27,10 @@ const nextConfig: NextConfig = {
       // into a single dashboard payment page.
       { source: "/payment/:slug", destination: "/dashboard/payment", permanent: true },
       { source: "/payment", destination: "/dashboard/payment", permanent: true },
+      { source: "/leagues/la-liga", destination: "/leagues/laliga", statusCode: 301 },
+      { source: "/leagues/bundesliga", destination: "/leagues/ger", statusCode: 301 },
+      { source: "/leagues/serie-a", destination: "/leagues/seriea", statusCode: 301 },
+      { source: "/leagues/ligue-1", destination: "/leagues/ligue1", statusCode: 301 },
     ];
   },
 };

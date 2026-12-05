@@ -14,7 +14,7 @@ import { LeagueLogo } from "@/components/marketing/league-logo";
 import { LeagueRegionAccordion } from "@/components/marketing/league-region-accordion";
 
 export const metadata: Metadata = {
-  title: "Football Leagues — Predictions for Every League | Tips180",
+  title: "Football Leagues — Predictions for Every League",
   description:
     "Browse Tips180 football predictions and betting tips by league: Premier League, La Liga, Serie A, Bundesliga, Ligue 1 and 100+ competitions worldwide.",
   alternates: { canonical: "/leagues" },
@@ -76,7 +76,7 @@ function LeagueLink({ league }: { league: League }) {
       href={`/leagues/${leagueSlug(league.short_name)}`}
       className="group flex items-center gap-2 rounded-md px-2 py-1.5 text-foreground transition-colors"
     >
-      <LeagueLogo src={league.logo ?? leagueLogo(league.short_name)} alt="" size={20} />
+      <LeagueLogo src={league.logo ?? leagueLogo(league.short_name)} alt={`${name} logo`} size={20} />
       <span className="group-hover:bg-linear-to-r group-hover:from-brand-start group-hover:to-brand-end group-hover:bg-clip-text group-hover:text-transparent">
         {name}
       </span>

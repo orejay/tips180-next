@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 
 export const metadata: Metadata = {
-  title: "Predict & Win — Free Football Prediction Game | Tips180",
+  title: "Predict & Win — Free Football Prediction Game",
   description:
     "Play Tips180 Predict & Win: forecast the outcomes of a set of fixtures each round, score points for correct calls and win prizes. Free to enter.",
   alternates: { canonical: "/predict-win" },

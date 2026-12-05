@@ -15,11 +15,6 @@ export function websiteSchema() {
     url: siteConfig.url,
     name: siteConfig.name,
     description: siteConfig.description,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${siteConfig.url}/search?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -30,7 +25,7 @@ export function organizationSchema() {
     name: siteConfig.name,
     url: siteConfig.url,
     logo: `${siteConfig.url}/logo.png`,
-    sameAs: [siteConfig.links.twitter],
+    sameAs: Object.values(siteConfig.links),
   };
 }
 

@@ -15,7 +15,7 @@ import {
   findBettingCountryConfig,
   type BettingCountryConfig,
 } from "@/config/betting-countries";
-import { getBettingSitesForCountry, type BettingSite } from "@/lib/betting-sites";
+import { getBettingSitesForCountry, hasRealBonus, type BettingSite } from "@/lib/betting-sites";
 import { getPageContent, resolveBlock } from "@/lib/page-content";
 import { LastUpdated } from "@/components/seo/last-updated";
 import { RatingCriterion } from "@/components/marketing/rating-criterion";
@@ -154,7 +154,7 @@ export default async function BettingSitesCountryPage({
               name: s.name,
               url: `${url}/${s.slug}`,
               rating: s.rating,
-              description: s.bonus_summary ?? undefined,
+              description: hasRealBonus(s.bonus_summary) ? s.bonus_summary : undefined,
             })),
           )}
         />
@@ -269,7 +269,7 @@ function ComparisonTable({
               <td className="px-4 py-3 text-foreground">
                 {site.rating ? `${site.rating}/5` : "—"}
               </td>
-              <td className="px-4 py-3 text-foreground">{site.bonus_summary || "—"}</td>
+              <td className="px-4 py-3 text-foreground">{hasRealBonus(site.bonus_summary) ? site.bonus_summary : "—"}</td>
               <td className="px-4 py-3 text-foreground">{site.min_deposit || "—"}</td>
               <td className="px-4 py-3 text-foreground">{site.withdrawal_time || "—"}</td>
               <td className="px-4 py-3">

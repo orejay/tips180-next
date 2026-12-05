@@ -44,7 +44,7 @@ export default function TermsPage() {
             do not use the website. The terms shall apply to all tips180.com
             sites and affiliate accounts (Tips180 Blog:{" "}
             <a
-              href="https://tips180.com/blog"
+              href="https://www.tips180.com/blog/"
               className="text-blue-500 underline"
             >
               tips180.com/blog

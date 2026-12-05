@@ -3,7 +3,7 @@ import Script from "next/script";
 
 // Ad-serving container (legacy CleverCore). No content value — keep out of index.
 export const metadata: Metadata = {
-  title: "Tips180",
+  title: { absolute: "Tips180" },
   robots: { index: false, follow: false },
 };
 

@@ -6,7 +6,7 @@ import { PlansPricing } from "@/components/marketing/plans-pricing";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 
 export const metadata: Metadata = {
-  title: "Our Plans — Football Prediction Subscriptions | Tips180",
+  title: "Our Plans — Football Prediction Subscriptions",
   description:
     "Compare Tips180 subscription plans: Key, Premium, Smart Bet, Rollover, 50 Odds and Weekend 10. Tailored football prediction packages for every betting style.",
   alternates: { canonical: "/our-plans" },

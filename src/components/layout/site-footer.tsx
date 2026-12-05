@@ -146,11 +146,10 @@ function SocialIcon({ social }: { social: SocialLink }) {
       href={social.href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={social.name}
-      title={social.name}
+      title={`Tips180 on ${social.name}`}
       className="flex h-9 w-9 items-center justify-center rounded-full bg-white ring-1 ring-stone-200 transition-all hover:-translate-y-0.5 hover:bg-stone-50 dark:bg-white/8 dark:ring-white/10 dark:hover:bg-white/15"
     >
-      <Image src={social.icon} alt="" width={18} height={18} className="h-4.5 w-4.5 object-contain" />
+      <Image src={social.icon} alt={`Tips180 on ${social.name}`} width={18} height={18} className="h-4.5 w-4.5 object-contain" />
     </a>
   );
 }

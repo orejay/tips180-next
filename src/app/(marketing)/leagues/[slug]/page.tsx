@@ -84,7 +84,7 @@ export default async function LeaguePage({
         <div className="flex items-center justify-center gap-3">
           <LeagueLogo
             src={league.logo ?? leagueLogo(league.short_name)}
-            alt=""
+            alt={`${name} logo`}
             size={40}
             className="rounded-full bg-white/15 p-1.5"
           />

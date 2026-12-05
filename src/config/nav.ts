@@ -20,7 +20,7 @@ export type SectionTab = {
 /** Top-level section tabs in the primary header bar. */
 export const sectionTabs: SectionTab[] = [
   { name: "Football Betting Tips", href: "/" },
-  { name: "Articles", href: "https://tips180.com/blog/", external: true },
+  { name: "Articles", href: "https://www.tips180.com/blog/", external: true },
 ];
 
 /* ── Subnav (secondary row) ──────────────────────────────────── */
@@ -180,10 +180,10 @@ export const footerNav = {
   predictions: [
     { name: "Football Betting Tips", href: "/" },
     { name: "English Premier League", href: "/leagues/epl" },
-    { name: "Spanish La Liga", href: "/leagues/la-liga" },
-    { name: "German Bundesliga", href: "/leagues/bundesliga" },
-    { name: "Italian Serie A", href: "/leagues/serie-a" },
-    { name: "French Ligue One", href: "/leagues/ligue-1" },
+    { name: "Spanish La Liga", href: "/leagues/laliga" },
+    { name: "German Bundesliga", href: "/leagues/ger" },
+    { name: "Italian Serie A", href: "/leagues/seriea" },
+    { name: "French Ligue One", href: "/leagues/ligue1" },
     { name: "Trending Matches", href: "/tip-store/trendingmatches" },
     { name: "Both Teams To Score Tips", href: "/tip-store/bts" },
     { name: "Over 2.5 Goals Tips", href: "/tip-store/over2" },
@@ -223,7 +223,7 @@ export const mainNav: NavLink[] = [
   { name: "Our Plans", href: "/our-plans" },
   { name: "Tips Store", href: "/tips-store" },
   { name: "Predict & Win", href: "/predict-win" },
-  { name: "Blog", href: "https://tips180.com/blog/", external: true },
+  { name: "Blog", href: "https://www.tips180.com/blog/", external: true },
   { name: "How to Pay", href: "/how-to-pay" },
   { name: "Contact Us", href: "/contact-us" },
 ];

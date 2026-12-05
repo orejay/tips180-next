@@ -7,7 +7,7 @@ import { getRecentWins, formatDayMonth } from "@/lib/predictions";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 
 export const metadata: Metadata = {
-  title: "Prediction Accuracy — Verified Winning Tips | Tips180",
+  title: "Prediction Accuracy — Verified Winning Tips",
   description:
     "A transparent, verifiable record of recent Tips180 winning football predictions — the match, our tip and the final result. Updated daily.",
   alternates: { canonical: "/accuracy" },

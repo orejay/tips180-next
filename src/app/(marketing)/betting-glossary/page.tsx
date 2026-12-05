@@ -5,7 +5,7 @@ import { GlossaryList } from "@/components/dashboard/glossary-list";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Football Betting Glossary — Terms & Acronyms | Tips180",
+  title: "Football Betting Glossary — Terms & Acronyms",
   description: `A searchable glossary of ${glossary.length}+ football betting terms and acronyms (BTTS, HT/FT, accumulator, and more), explained simply for new punters.`,
   alternates: { canonical: "/betting-glossary" },
 };

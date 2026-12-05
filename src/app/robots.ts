@@ -35,7 +35,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/dashboard/", "/auth/", "/payment/"],
       })),
     ],
-    sitemap: `${siteConfig.url}/sitemap.xml`,
+    sitemap: [`${siteConfig.url}/sitemap.xml`, `${siteConfig.url}/blog/sitemap_index.xml`],
     host: siteConfig.url,
   };
 }

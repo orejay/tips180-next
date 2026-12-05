@@ -43,7 +43,7 @@ export async function SportsNews() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.image_link}
-                alt={item.caption}
+                alt={item.caption ?? ""}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
               />

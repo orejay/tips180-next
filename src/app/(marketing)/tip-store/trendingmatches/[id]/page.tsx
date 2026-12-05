@@ -33,7 +33,7 @@ export async function generateMetadata({
 
   const title = match.title || match.name;
   return {
-    title: `${title} | Tips180 Trending Matches`,
+    title: `${title} — Trending Match Prediction`,
     description: match.analysis
       ? match.analysis.slice(0, 155)
       : `Trending match prediction for ${match.name} — ${match.tip}.`,

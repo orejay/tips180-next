@@ -6,7 +6,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Rollover Plan Money-Back Guarantee — Tips180",
+  title: "Rollover Plan Money-Back Guarantee",
   description:
     "Tips180 guarantees a minimum of 20 correctly predicted day-tips during your 30-day Rollover Plan, or you get a full refund. See eligibility, exclusions and how to claim.",
   alternates: { canonical: "/rollover-guarantee" },

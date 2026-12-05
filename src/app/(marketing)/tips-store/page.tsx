@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 import { tipCategories } from "@/config/tip-store";
 
 export const metadata: Metadata = {
-  title: "Tips Store — Football Betting Tips by Market | Tips180",
+  title: "Tips Store — Football Betting Tips by Market",
   description:
     "Browse Tips180 football tips by market: Over 2.5 goals, BTTS, correct score, double chance, accumulators, handicap and more. Free and premium expert predictions.",
   alternates: { canonical: "/tips-store" },

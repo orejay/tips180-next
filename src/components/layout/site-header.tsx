@@ -27,7 +27,7 @@ function LangFlag({ flagCode, size = 15 }: { flagCode: string | null; size?: num
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={flagImageUrl(flagCode)}
-      alt=""
+      alt={`${flagCode.toUpperCase()} flag`}
       width={size * 1.3}
       height={size}
       className="inline-block shrink-0 rounded-xs object-cover align-middle"

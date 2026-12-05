@@ -5,7 +5,7 @@ import { punterGuide } from "@/config/punter-guide";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Punter's Guide — How to Bet Smarter | Tips180",
+  title: "Punter's Guide — How to Bet Smarter",
   description:
     "A practical punter's guide covering staking, bankroll management and the mindset that separates consistent winners from lucky one-off wins.",
   alternates: { canonical: "/punters-guide" },

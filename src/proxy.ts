@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { reviewSlug } from "@/lib/slug";
 
 // Keep in sync with TOKEN_COOKIE in lib/session.ts (can't import it here — that
 // module pulls in `server-only`/`next/headers`, unavailable in the proxy runtime).
@@ -16,7 +17,20 @@ const TOKEN_COOKIE = "tips180_token";
  * so forcing every navigation to hit the server costs nothing but a fast
  * cache-backed render, and guarantees no client ever sees stale HTML.
  */
+const REVIEW_PATH = /^\/best-betting-sites\/([^/]+)\/([^/]+)\/?$/;
+
 export function proxy(req: NextRequest) {
+  const review = req.nextUrl.pathname.match(REVIEW_PATH);
+  if (review) {
+    const [, country, site] = review;
+    const cleanCountry = reviewSlug(country);
+    const cleanSite = reviewSlug(site);
+    if (cleanSite && (cleanCountry !== country || cleanSite !== site)) {
+      const url = req.nextUrl.clone();
+      url.pathname = `/best-betting-sites/${cleanCountry}/${cleanSite}`;
+      return NextResponse.redirect(url, 301);
+    }
+  }
   if (req.nextUrl.pathname.startsWith("/dashboard")) {
     const token = req.cookies.get(TOKEN_COOKIE)?.value;
     if (!token) {

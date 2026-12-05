@@ -1,4 +1,5 @@
 import { api } from "@/lib/api";
+import { reviewSlug } from "@/lib/slug";
 import type { Tipster } from "@/lib/tipsters";
 
 /**
@@ -52,19 +53,32 @@ export async function getBettingSitesForCountry(slug: string): Promise<BettingSi
       `betting-sites/country/${encodeURIComponent(slug)}`,
       { next: { revalidate: 300, tags: ["betting-sites"] } },
     );
-    return res.sites ?? [];
+    return (res.sites ?? []).map((s) => ({ ...s, slug: reviewSlug(s.slug) }));
   } catch {
     return [];
   }
 }
 
-/** A single bookmaker review by country + site slug, or undefined if not found. */
 export async function findBettingSite(
   countrySlug: string,
   siteSlug: string,
 ): Promise<BettingSite | undefined> {
   const sites = await getBettingSitesForCountry(countrySlug);
-  return sites.find((s) => s.slug === siteSlug);
+  const target = reviewSlug(siteSlug);
+  return sites.find((s) => s.slug === target);
+}
+
+const EMPTY_BONUS = new Set(["", "n/a", "na", "none", "nil", "-", "--", "tbc", "tba"]);
+
+export function hasRealBonus(bonus: string | null | undefined): bonus is string {
+  if (!bonus) return false;
+  return !EMPTY_BONUS.has(bonus.trim().toLowerCase());
+}
+
+export function reviewMetaDescription(site: BettingSite, countryName: string): string {
+  const base = `${site.name} review for ${countryName}: welcome bonus, payments, withdrawal times and how to sign up.`;
+  if (!hasRealBonus(site.bonus_summary)) return base;
+  return `${base} Bonus: ${site.bonus_summary.trim().replace(/[.\s]+$/, "")}.`;
 }
 
 /**

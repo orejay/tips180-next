@@ -18,7 +18,7 @@
 ## League hub pages
 
 Each league has a dedicated predictions page at `/leagues/{slug}` (e.g. `/leagues/epl`,
-`/leagues/la-liga`) with current fixtures, expert tips and FAQ schema.
+`/leagues/laliga`) with current fixtures, expert tips and FAQ schema.
 
 ## Notes
 

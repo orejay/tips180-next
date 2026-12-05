@@ -71,7 +71,7 @@ function LeagueCard({
       <div className="flex items-center justify-between gap-3 bg-linear-to-r from-brand-start to-brand-end px-5 py-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 p-1.5 backdrop-blur">
-            <LeagueLogo src={league.logo ?? leagueLogo(league.short_name)} alt="" size={22} />
+            <LeagueLogo src={league.logo ?? leagueLogo(league.short_name)} alt={`${name} logo`} size={22} />
           </span>
           <h2 className="truncate font-bold text-white">Betting Tips for {name}</h2>
         </div>

@@ -27,6 +27,9 @@ export const siteConfig = {
   twitter: "@tips180",
   links: {
     twitter: "https://twitter.com/tips180",
+    instagram: "https://www.instagram.com/tips180com",
+    facebook: "https://www.facebook.com/tips180dotcom",
+    telegram: "https://t.me/tips1800",
   },
 } as const;
 

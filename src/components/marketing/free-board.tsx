@@ -301,7 +301,7 @@ function TopLeaguesCard({
               <span className="flex items-center gap-2">
                 <LeagueLogo
                   src={l.logo ?? leagueLogo(l.shortName)}
-                  alt=""
+                  alt={`${l.name} logo`}
                   size={18}
                 />
                 {l.name}
